@@ -1,5 +1,5 @@
-// English / Bahasa Indonesia strings for AngkaBangsa.
-// Data objects carry bilingual fields (e.g. title + titleId); pick() selects.
+// English strings for AngkaBangsa (Indonesian dictionary removed 2026-11-28
+// on the owner's decision, to cut first-load bytes).
 
 export function lang() {
   return 'en';
@@ -7,31 +7,15 @@ export function lang() {
 
 export function pick(obj, base) {
   if (!obj) return '';
-  if (lang() === 'id' && obj[base + 'Id']) return obj[base + 'Id'];
   return obj[base] || '';
 }
 
-const UNITS_ID = {
-  'million': 'juta',
-  'million people': 'juta jiwa',
-  'million arrivals': 'juta kunjungan',
-  'million rupiah (current prices)': 'juta rupiah (harga berlaku)',
-  'billion US dollars': 'miliar dolar AS',
-  'percent': 'persen',
-  'trillion rupiah': 'triliun rupiah',
-  '% of population': '% dari penduduk',
-  '% of labour force': '% dari angkatan kerja',
-  '% year on year': '% tahun ke tahun',
-  '%': '%'
-};
-
 export function unit(u) {
-  if (lang() === 'id' && UNITS_ID[u]) return UNITS_ID[u];
   return u || '';
 }
 
 export function numLocale() {
-  return lang() === 'id' ? 'id-ID' : 'en-US';
+  return 'en-US';
 }
 
 const STR = {
@@ -43,10 +27,6 @@ const STR = {
     sidebar_foot: 'All figures from official sources — see the Sources page.',
     footer_main_html: 'All figures come from official sources, chiefly BPS – Statistics Indonesia. View the full list of sources on the <a href="#/sources">Sources page</a>.',
     footer_sub: '© AngkaBangsa — Indonesia in Statistics',
-    settings: 'Settings', set_theme: 'Appearance', light: 'Light', dark: 'Dark',
-    set_lang: 'Language', set_text: 'Text size', small: 'Small', normal: 'Normal', large: 'Large',
-    set_motion: 'Motion', motion_full: 'Full', motion_reduced: 'Reduced',
-    set_view: 'View', view_auto: 'Auto', view_pc: 'PC', view_phone: 'Smartphone', close: 'Close',
     source: 'Source', unit_word: 'Unit', year: 'Year',
     hero_eyebrow: 'Republic of Indonesia — Official Statistics',
     hero_sub: "The essential statistics of the world's fourth most populous country, from official sources.",
@@ -106,7 +86,7 @@ const STR = {
     compare_diff: 'Difference',
     prov_ranking_h: 'Province Ranking by Population',
     prov_chart_title: 'Provinces ranked by population',
-    prov_breakdown_h: 'Provincial Population Breakdown', treemap_h: 'Population Treemap', treemap_note: 'Each rectangle is one province, sized by population and shaded by HDI 2024 — the deeper the red, the higher the human development.',
+    prov_breakdown_h: 'Provincial Population Breakdown', treemap_h: 'Population Treemap', treemap_note: 'Each rectangle is one province, sized by population and shaded by HDI 2024 — the deeper the red, the higher the human development.', treemap_click: 'Click any province to compare it against another.',
     prov_sort_hint: 'Click column headers (Population, Share, HDI, Poverty, GDP per capita) to sort table data.',
     filter_ph: 'Filter provinces by name…',
     th_province: 'Province', th_population: 'Population',
@@ -121,95 +101,8 @@ const STR = {
     method_2: 'Percentages may not sum to 100 because of rounding.',
     method_3: 'The site works fully offline and collects no data about its visitors.'
   },
-  id: {
-    tagline: 'Indonesia dalam Angka',
-    nav_overview: 'Ringkasan', nav_economy: 'Ekonomi', nav_people: 'Penduduk',
-    nav_provinces: 'Provinsi', nav_regions: 'Wilayah', nav_sources: 'Sumber',
-    nav_compare: 'Bandingkan',
-    sidebar_foot: 'Semua angka dari sumber resmi — lihat halaman Sumber.',
-    footer_main_html: 'Semua angka berasal dari sumber resmi, terutama BPS – Statistics Indonesia. Lihat daftar lengkapnya di <a href="#/sources">halaman Sumber</a>.',
-    footer_sub: '© AngkaBangsa — Indonesia dalam Statistik',
-    settings: 'Pengaturan', set_theme: 'Tampilan', light: 'Terang', dark: 'Gelap',
-    set_lang: 'Bahasa', set_text: 'Ukuran teks', small: 'Kecil', normal: 'Normal', large: 'Besar',
-    set_motion: 'Animasi', motion_full: 'Penuh', motion_reduced: 'Dikurangi',
-    set_view: 'Tampilan', view_auto: 'Otomatis', view_pc: 'PC', view_phone: 'Smartphone', close: 'Tutup',
-    source: 'Sumber', unit_word: 'Satuan', year: 'Tahun',
-    hero_eyebrow: 'Republik Indonesia — Statistik Resmi',
-    hero_sub: 'Statistik terpenting negara berpenduduk terbanyak keempat di dunia, dari sumber resmi.',
-    year_focus: 'Tahun fokus',
-    pop_clock: 'Jam populasi',
-    pop_clock_live: 'Estimasi langsung',
-    pop_clock_note: 'Bertambah bersih sekitar satu orang setiap 11 detik. Proyeksi dari estimasi BPS pertengahan 2025 sebesar 284,4 juta yang tumbuh 1,0% setahun — bukan hitungan langsung.',
-    pop_by_island: 'Penduduk menurut Kelompok Pulau',
-    one_dot: 'Satu titik ≈ 3 juta jiwa',
-    million_suffix: ' jt',
-    country_facts: 'Fakta Negara',
-    religious_comp: 'Komposisi Agama',
-    religion_shares: 'Proporsi agama',
-    explore_economy: 'Jelajahi Ekonomi', explore_people: 'Jelajahi Penduduk', explore_provinces: 'Jelajahi Provinsi',
-    eco_card_title: 'Makroekonomi & Perdagangan',
-    eco_card_note: 'Pertumbuhan PDB, inflasi, ekspor, impor, dan penjelajah deret waktu.',
-    people_card_title: 'Masyarakat & Kesejahteraan',
-    people_card_note: 'Tingkat kemiskinan, pengangguran, pertumbuhan penduduk, dan kunjungan wisatawan.',
-    prov_card_title: 'Statistik Daerah',
-    prov_card_note: 'Sebaran penduduk di 38 provinsi Indonesia dengan data yang dapat diurutkan.',
-    view_economy: '→ Lihat halaman Ekonomi', view_people: '→ Lihat halaman Penduduk', view_provinces: '→ Lihat halaman Provinsi',
-    economy_h: 'Ekonomi',
-    economy_sub: 'Kinerja makroekonomi Indonesia: neraca nasional, pertumbuhan, inflasi, dan perdagangan luar negeri.',
-    explorer_h: 'Penjelajah Indikator Deret Waktu',
-    explorer_sub: 'Pilih indikator ekonomi, saring menurut tahun awal, lihat grafik dan tabel interaktif, dan unduh data CSV.',
-    indicator: 'Indikator:', from_year: 'Dari Tahun:', download_csv: 'Unduh CSV',
-    trade_summary: 'Ringkasan Perdagangan Tahun Terakhir ({y})',
-    th_indicator: 'Indikator', th_value: 'Nilai', th_source_year: 'Sumber & Tahun',
-    exports: 'Ekspor', imports: 'Impor', balance: 'Neraca Perdagangan',
-    trade_balance: 'Neraca Perdagangan (Ekspor − Impor)',
-    computed_from: 'Dihitung dari BPS',
-    people_h: 'Penduduk & Masyarakat',
-    hdi_h: 'Indeks Pembangunan Manusia',
-    hdi_category: 'Kategori tinggi (70 sampai di bawah 80)',
-    hdi_note: 'Menggabungkan harapan hidup, lama sekolah, dan pengeluaran per kapita. Indeks ini naik setiap tahun dari 2022 hingga 2025.',
-    people_sub: 'Demografi, ketenagakerjaan, standar hidup, kemiskinan, dan pembangunan manusia di Indonesia.',
-    age_shares_h: 'Proporsi Penduduk menurut Kelompok Umur',
-    age_chart_title: 'Proporsi penduduk menurut kelompok umur',
-    poverty_line_h: 'Tentang Garis Kemiskinan',
-    poverty_line_p: 'Seseorang tergolong miskin bila pengeluaran bulanan per kapitanya di bawah garis kemiskinan BPS, sekitar Rp 595.000 pada Maret 2025.',
-    poverty_line_src: 'Sumber: BPS, Maret 2025',
-    regions_h: 'Wilayah',
-    regions_sub: 'Sebaran penduduk di kelompok pulau utama Indonesia.',
-    island_breakdown_h: 'Rincian Penduduk menurut Kelompok Pulau',
-    th_island: 'Kelompok Pulau', th_pop_million: 'Penduduk (juta)', th_share: 'Proporsi (%)', th_hdi: 'IPM 2024', th_poverty: 'Kemiskinan 2024 (%)', th_grdp_pc: 'PDRB per kapita 2025 (Rp jt)', lbl_poverty: 'Kemiskinan (Sep 2024)', lbl_grdp_pc: 'PDRB per kapita 2025',
-    java_note: 'Jawa saja menampung lebih banyak penduduk daripada gabungan kelompok pulau lainnya (56,1 persen dari total nasional).',
-    provinces_h: 'Provinsi',
-    largest_provinces: 'Provinsi terbesar',
-    provinces_sub: 'Sebaran penduduk dan pembangunan manusia di 38 provinsi Indonesia.',
-    compare_h: 'Bandingkan Dua Provinsi',
-    compare_sub: 'Pilih dua provinsi mana saja dan lihat berdampingan.',
-    compare_a: 'Provinsi pertama',
-    compare_b: 'Provinsi kedua',
-    compare_pick: 'Pilih provinsi...',
-    rank_word: 'Peringkat',
-    compare_times: 'berpenduduk {n}× lipat dari',
-    compare_diff: 'Selisih',
-    prov_ranking_h: 'Peringkat Provinsi menurut Penduduk',
-    prov_chart_title: 'Peringkat provinsi menurut penduduk',
-    prov_breakdown_h: 'Rincian Penduduk Provinsi', treemap_h: 'Treemap Penduduk', treemap_note: 'Setiap persegi adalah satu provinsi, ukurannya menurut jumlah penduduk dan warnanya menurut IPM 2024 — makin pekat merahnya, makin tinggi pembangunan manusianya.',
-    prov_sort_hint: 'Klik judul kolom (Penduduk, Proporsi, IPM, Kemiskinan, PDRB per kapita) untuk mengurutkan data tabel.',
-    filter_ph: 'Saring provinsi menurut nama…',
-    th_province: 'Provinsi', th_population: 'Penduduk',
-    sort_pop: 'Klik untuk mengurutkan menurut penduduk', sort_share: 'Klik untuk mengurutkan menurut proporsi',
-    sources_h: 'Sumber & Metodologi',
-    sources_sub: 'Referensi resmi dan metodologi statistik AngkaBangsa.',
-    releases_h: 'Rilis terbaru',
-    releases_sub: 'Angka resmi terbaru di balik situs ini.',
-    pub_sources_h: 'Sumber Publikasi Resmi',
-    method_h: 'Catatan Metodologi',
-    method_1: 'Angka-angka disajikan sebagaimana diterbitkan sumbernya.',
-    method_2: 'Persentase mungkin tidak berjumlah 100 karena pembulatan.',
-    method_3: 'Situs ini bekerja sepenuhnya luring dan tidak mengumpulkan data pengunjung.'
-  }
 };
 
 export function t(key) {
-  const l = lang();
-  return (STR[l] && STR[l][key]) || STR.en[key] || key;
+  return STR.en[key] || key;
 }

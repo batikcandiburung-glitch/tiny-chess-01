@@ -532,10 +532,14 @@ export function treemapChart(items, options = {}) {
     const f = fillFor(r.hdi);
     const tc = f.dark ? '#FFFFFF' : INK_COLOR;
     const showName = r.w >= 56 && r.h >= 24;
-    const showVal = r.w >= 78 && r.h >= 42;
+    const valText = `${(r.value / 1e6).toFixed(1)}M · HDI ${r.hdi.toFixed(2)}`;
+    const showVal = r.w >= 78 && r.h >= 42 && valText.length * 6.3 < r.w - 16;
     const maxChars = Math.max(3, Math.floor((r.w - 12) / 6.6));
     const name = r.label.length > maxChars ? r.label.slice(0, maxChars) + '…' : r.label;
-    return `<rect x="${(r.x + 1).toFixed(1)}" y="${(r.y + 1).toFixed(1)}" width="${Math.max(r.w - 2, 1).toFixed(1)}" height="${Math.max(r.h - 2, 1).toFixed(1)}" rx="5" fill="${f.fill}"/>${showName ? `<text x="${(r.x + 8).toFixed(1)}" y="${(r.y + 17).toFixed(1)}" font-size="11.5" font-weight="700" fill="${tc}">${name}</text>` : ''}${showVal ? `<text x="${(r.x + 8).toFixed(1)}" y="${(r.y + 33).toFixed(1)}" font-size="11" fill="${tc}" opacity="0.85">${(r.value / 1e6).toFixed(1)}M · HDI ${r.hdi.toFixed(2)}</text>` : ''}`;
+    const cell = `<rect x="${(r.x + 1).toFixed(1)}" y="${(r.y + 1).toFixed(1)}" width="${Math.max(r.w - 2, 1).toFixed(1)}" height="${Math.max(r.h - 2, 1).toFixed(1)}" rx="5" fill="${f.fill}"/>${showName ? `<text x="${(r.x + 8).toFixed(1)}" y="${(r.y + 17).toFixed(1)}" font-size="11.5" font-weight="700" fill="${tc}">${name}</text>` : ''}${showVal ? `<text x="${(r.x + 8).toFixed(1)}" y="${(r.y + 33).toFixed(1)}" font-size="11" fill="${tc}" opacity="0.85">${valText}</text>` : ''}`;
+    // Clickable when the caller passed a province index: the Provinces view
+    // wires these cells to open Compare with that province preselected.
+    return (r.idx == null) ? cell : `<g data-treemap-prov="${r.idx}" style="cursor:pointer"><title>${r.label} — ${valText}</title>${cell}</g>`;
   }).join('');
   return `<svg viewBox="0 0 ${width} ${height}" width="100%" xmlns="http://www.w3.org/2000/svg"><title>${title}</title>${cells}</svg>`.trim();
 }

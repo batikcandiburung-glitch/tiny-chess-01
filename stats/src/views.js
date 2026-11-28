@@ -573,9 +573,15 @@ export function viewProvinces() {
           <span>${t('source')}: ${PROVINCES.source}</span>
         </div>
         <div class="chart-container">
-          ${charts.treemapChart(PROVINCES.items.map(p => ({ label: pick(p, 'name'), value: p.population, hdi: p.hdi })), { title: t('treemap_h') })}
+          ${charts.treemapChart(PROVINCES.items.map((p, idx) => ({ label: pick(p, 'name'), value: p.population, hdi: p.hdi, idx })), { title: t('treemap_h') })}
+        </div>
+        <div style="display:flex;align-items:center;gap:.5rem;margin-top:.5rem;font-size:.8rem;color:var(--muted)">
+          <span>HDI ${Math.min(...PROVINCES.items.map(p => p.hdi)).toFixed(2)}</span>
+          <span style="flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,rgb(243,219,221),rgb(176,24,36))"></span>
+          <span>${Math.max(...PROVINCES.items.map(p => p.hdi)).toFixed(2)}</span>
         </div>
         <p class="footnote">${t('treemap_note')}</p>
+        <p class="footnote">${t('treemap_click')}</p>
       </div>
 
       <div class="table-card">

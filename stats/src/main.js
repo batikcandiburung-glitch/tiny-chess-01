@@ -246,6 +246,7 @@ function renderRoute() {
       } else if (routePath === '/provinces') {
         initProvinceSorting();
         initProvinceCompare();
+        initTreemapCompare();
       } else if (routePath === '/compare') {
         initProvinceCompare();
       }
@@ -784,12 +785,42 @@ function initProvinceSorting() {
   }
 }
 
+// Treemap cells on Provinces are clickable: a click stores the province
+// index and navigates to Compare, which preselects it (see
+// initProvinceCompare). Progressive enhancement — nothing breaks without it.
+function initTreemapCompare() {
+  try {
+    const cells = document.querySelectorAll('[data-treemap-prov]');
+    cells.forEach(cell => {
+      cell.addEventListener('click', () => {
+        try {
+          if (window.sessionStorage) window.sessionStorage.setItem('angkabangsa.compareA', cell.getAttribute('data-treemap-prov'));
+        } catch (e) { /* navigation still works without the preset */ }
+        window.location.hash = '#/compare';
+      });
+    });
+  } catch (e) { /* treemap click must never break the page */ }
+}
+
 function initProvinceCompare() {
   try {
     const selectA = document.getElementById('compare-a');
     const selectB = document.getElementById('compare-b');
     const resultEl = document.getElementById('compare-result');
     if (!selectA || !selectB || !resultEl) return;
+
+    // Preset from a treemap click on Provinces: honour once, then clear.
+    try {
+      const preset = window.sessionStorage ? window.sessionStorage.getItem('angkabangsa.compareA') : null;
+      if (preset !== null && preset !== '') {
+        const idx = parseInt(preset, 10);
+        if (!Number.isNaN(idx) && idx >= 0 && idx < PROVINCES.items.length) {
+          selectA.value = String(idx);
+          if (selectB.value === String(idx)) selectB.value = idx === 0 ? '1' : '0';
+        }
+        window.sessionStorage.removeItem('angkabangsa.compareA');
+      }
+    } catch (e) { /* preset is best-effort */ }
 
     const update = () => {
       try {
